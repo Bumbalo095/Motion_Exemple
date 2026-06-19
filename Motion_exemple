@@ -1,0 +1,28 @@
+PROGRAM Motion_Project
+VAR
+
+	Motion_on : mc_power;
+	Motion_move : mc_moveabsolute;
+	Axis : AXIS_REF;
+	Position : LREAL;
+	Trigger : BOOL;
+	
+	
+END_VAR
+
+Motion_On(Axis := Axis , Enable := 1 , Enable_Positive := 1 , Enable_Negative := 1 );
+
+Motion_move(Axis := Axis ,
+			Execute := Trigger , 
+			Position := Position,
+			Velocity := 500,
+			Acceleration := 1000,
+			Deceleration := 1000,
+			jerk := 1000,
+			BufferMode := mc_aborting,
+			Done =>);
+			
+			
+			IF Motion_move.Done THEN
+				Trigger := 0;
+			END_IF
